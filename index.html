@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Emailer Builder Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="auth-screen" id="authScreen" hidden>
+    <div class="auth-card google-auth-card">
+      <div class="brand auth-brand"><div class="brand-mark">E</div><div><strong>Emailer Builder Studio</strong><span>Production email design workspace</span></div></div>
+      <div class="workspace-lock">
+        <span class="workspace-lock-icon">G</span>
+        <div><strong>Sign in with your organisation Google account</strong><p>Access is restricted to verified <span id="allowedDomainLabel">organisation</span> Google Workspace accounts.</p></div>
+      </div>
+      <div id="googleSignInButton" class="google-signin-button" aria-label="Sign in with Google"></div>
+      <div class="auth-error" id="authError" hidden></div>
+      <p class="auth-note">Personal Gmail accounts and other organisation domains are blocked by the server.</p>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">E</div>
+        <div><strong>Emailer Builder Studio</strong><span>Flexible layouts · inbox-safe HTML</span></div>
+      </div>
+
+      <div class="project-title-wrap">
+        <input id="quickProjectName" class="quick-project-name" aria-label="Project name" />
+        <span id="saveState" class="save-state">Local draft</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn ghost" id="projectsBtn">Projects</button>
+        <button class="btn ghost" id="saveServerBtn">Save</button>
+        <button class="btn ghost" id="undoBtn" title="Undo">↶</button>
+        <button class="btn ghost" id="redoBtn" title="Redo">↷</button>
+        <div class="segmented" aria-label="Canvas preview mode">
+          <button class="seg-btn active" id="desktopBtn">Desktop</button>
+          <button class="seg-btn" id="mobileBtn">Mobile</button>
+        </div>
+        <button class="btn" id="previewBtn">Preview</button>
+        <button class="btn primary" id="exportBtn">Export</button>
+        <div class="user-menu-wrap">
+          <button class="user-chip" id="userMenuBtn"><span id="userInitial">U</span><em id="userName">User</em></button>
+          <div class="user-menu" id="userMenu" hidden>
+            <button id="linkManagerBtn">Link manager</button>
+            <button id="logoutBtn">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel left-panel">
+        <div class="panel-tabs left-tabs-scroll">
+          <button class="tab active" data-left-tab="elements">Elements</button>
+          <button class="tab" data-left-tab="layouts">Layouts</button>
+          <button class="tab" data-left-tab="blocks">Blocks</button>
+          <button class="tab" data-left-tab="assets">Assets</button>
+          <button class="tab" data-left-tab="layers">Layers</button>
+          <button class="tab" data-left-tab="templates">Templates</button>
+          <button class="tab" data-left-tab="project">Project</button>
+        </div>
+
+        <section class="left-tab active" id="left-elements">
+          <div class="panel-heading"><h2>Content elements</h2><p>Drag any element into any column, anywhere in the email.</p></div>
+          <div id="elementLibrary" class="library-grid"></div>
+        </section>
+
+        <section class="left-tab" id="left-layouts">
+          <div class="panel-heading"><h2>Flexible layouts</h2><p>Use rows with 1–4 columns or create custom widths.</p></div>
+          <div id="layoutLibrary" class="layout-list"></div>
+          <div class="custom-layout-box">
+            <strong>Custom columns</strong>
+            <p>Enter percentages separated by commas, for example 20,30,50.</p>
+            <div class="inline-form"><input id="customWidthsInput" value="20,30,50" /><button class="btn compact" id="addCustomLayoutBtn">Add</button></div>
+          </div>
+        </section>
+
+        <section class="left-tab" id="left-blocks">
+          <div class="panel-heading"><h2>Reusable blocks</h2><p>Save any section and insert it into future emails.</p></div>
+          <button class="btn wide" id="saveSelectedBlockBtn">Save selected section</button>
+          <div id="blockLibrary" class="asset-list empty-list"></div>
+        </section>
+
+        <section class="left-tab" id="left-assets">
+          <div class="panel-heading"><h2>Asset library</h2><p>Upload images once and reuse their public URLs.</p></div>
+          <label class="btn wide file-btn">Upload image<input id="assetUploadInput" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden /></label>
+          <div class="upload-help" id="assetUploadHelp">PNG, JPG, GIF or WebP · maximum 2 MB. Cloud storage must be configured for deployment.</div>
+          <div id="assetLibrary" class="asset-grid empty-list"></div>
+        </section>
+
+        <section class="left-tab" id="left-layers">
+          <div class="panel-heading"><h2>Layers</h2><p>Navigate long emails, rename sections and manage structure.</p></div>
+          <div id="layersTree" class="layers-tree"></div>
+        </section>
+
+        <section class="left-tab" id="left-templates">
+          <div class="panel-heading"><h2>Starter templates</h2><p>Every template is built from normal editable rows, columns and elements.</p></div>
+          <div class="template-list">
+            <button class="template-card" data-template="service"><span>🛡️</span><strong>Service initiative</strong><small>Banner, rich text, features, app badges, social and contact grid</small></button>
+            <button class="template-card" data-template="newsletter"><span>📰</span><strong>Newsletter</strong><small>Hero, stories and flexible footer</small></button>
+            <button class="template-card" data-template="promotion"><span>🏷️</span><strong>Promotion</strong><small>Offer cards and CTA</small></button>
+            <button class="template-card" data-template="transactional"><span>✓</span><strong>Transactional</strong><small>Receipt table and support links</small></button>
+            <button class="template-card" data-template="blank"><span>＋</span><strong>Blank email</strong><small>One empty full-width column</small></button>
+          </div>
+        </section>
+
+        <section class="left-tab" id="left-project">
+          <div class="panel-heading"><h2>Project tools</h2><p>Use server saving for daily work and JSON for portable backups.</p></div>
+          <div class="stack-actions">
+            <button class="btn primary wide" id="saveServerProjectBtn">Save to account</button>
+            <button class="btn wide" id="downloadProjectBtn">Download project JSON</button>
+            <label class="btn wide file-btn">Import project JSON<input id="importProjectInput" type="file" accept="application/json" hidden /></label>
+            <button class="btn wide" id="duplicateProjectBtn">Duplicate project</button>
+            <button class="btn danger wide" id="resetBtn">Reset canvas</button>
+          </div>
+          <div class="autosave-note">Edits are also autosaved in this browser.</div>
+        </section>
+      </aside>
+
+      <section class="canvas-area">
+        <div class="canvas-toolbar">
+          <div><strong id="canvasTitle">Desktop canvas</strong><span id="canvasMeta">600px email width</span></div>
+          <div class="canvas-toolbar-actions">
+            <button class="btn compact" id="addSectionBtn">＋ Section</button>
+            <div class="zoom-controls"><button class="icon-btn" id="zoomOutBtn">−</button><span id="zoomLabel">100%</span><button class="icon-btn" id="zoomInBtn">＋</button></div>
+          </div>
+        </div>
+        <div class="canvas-stage" id="canvasStage"><div id="emailCanvas" class="email-canvas desktop" aria-label="Email design canvas"></div></div>
+      </section>
+
+      <aside class="panel right-panel">
+        <div class="panel-tabs">
+          <button class="tab active" data-right-tab="content">Content</button>
+          <button class="tab" data-right-tab="style">Style</button>
+          <button class="tab" data-right-tab="layout">Responsive</button>
+          <button class="tab" data-right-tab="email">Email</button>
+        </div>
+        <section class="right-tab active" id="right-content"><div id="contentInspector"></div></section>
+        <section class="right-tab" id="right-style"><div id="styleInspector"></div></section>
+        <section class="right-tab" id="right-layout"><div id="layoutInspector"></div></section>
+        <section class="right-tab" id="right-email"><div id="emailInspector"></div></section>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="previewModal" hidden>
+    <div class="modal preview-modal">
+      <div class="modal-header"><div><h2>Email preview</h2><p>Rendered from the generated email HTML.</p></div><button class="icon-btn" data-close="previewModal">×</button></div>
+      <div class="preview-controls">
+        <div class="segmented"><button class="seg-btn active" data-preview-size="desktop">Desktop</button><button class="seg-btn" data-preview-size="mobile">Mobile</button></div>
+        <label class="check-field inline-check"><input type="checkbox" id="previewImagesOff"><span>Images disabled</span></label>
+      </div>
+      <div class="preview-wrap desktop" id="previewWrap"><iframe id="previewFrame" title="Email HTML preview"></iframe></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="exportModal" hidden>
+    <div class="modal export-modal">
+      <div class="modal-header"><div><h2>Export email</h2><p>Table-based markup with inline CSS, responsive rules and Outlook fallbacks.</p></div><button class="icon-btn" data-close="exportModal">×</button></div>
+      <div class="export-grid">
+        <div><h3>Compatibility report</h3><div id="validationResults" class="validation-results"></div></div>
+        <div><h3>Export actions</h3><div class="stack-actions">
+          <button class="btn primary wide" id="copyHtmlBtn">Copy complete HTML</button>
+          <button class="btn wide" id="downloadHtmlBtn">Download HTML</button>
+          <button class="btn wide" id="copyBodyBtn">Copy body only</button>
+          <button class="btn wide" id="downloadPlainTextBtn">Download plain text</button>
+        </div></div>
+      </div>
+      <label class="field"><span>Generated HTML</span><textarea id="generatedHtml" rows="18" spellcheck="false"></textarea></label>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="projectsModal" hidden>
+    <div class="modal medium-modal">
+      <div class="modal-header"><div><h2>Your projects</h2><p>Create, open, duplicate and delete saved email projects.</p></div><button class="icon-btn" data-close="projectsModal">×</button></div>
+      <div class="project-modal-actions"><button class="btn primary" id="newProjectBtn">＋ New project</button><button class="btn" id="refreshProjectsBtn">Refresh</button></div>
+      <div id="projectsList" class="projects-list"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="linksModal" hidden>
+    <div class="modal medium-modal">
+      <div class="modal-header"><div><h2>Link manager</h2><p>Review all URLs, phone links and email links in one place.</p></div><button class="icon-btn" data-close="linksModal">×</button></div>
+      <div id="linksList" class="links-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="app.js"></script>
+</body>
+</html>
